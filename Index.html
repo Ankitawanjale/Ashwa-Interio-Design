@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashwa Interio — Crafting Beautiful Spaces</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --pista: #d4ead3;
+      --pista-light: #e8f4e7;
+      --pista-dark: #b5d6b3;
+      --pista-deeper: #8fbf8c;
+      --white: #ffffff;
+      --off-white: #f9fcf9;
+      --text-dark: #1a2e1a;
+      --text-mid: #3d5c3a;
+      --text-muted: #6b8c68;
+      --border: #c5dfc3;
+      --gold: #b8956a;
+      --gold-light: #d4b48a;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Jost', sans-serif;
+      --nav-h: 80px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--sans);
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--pista-light);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--pista-deeper);
+      border-radius: 3px;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      transition: box-shadow 0.3s;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .logo-image img {
+      width: 65px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-name {
+      font-size: 24px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .logo-tag {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: #6b7280;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--pista);
+      border: 2px solid var(--pista-deeper);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-dark);
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+
+    .logo-tag {
+      font-size: 10px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.3s;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-dark);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      background: var(--text-dark);
+      color: var(--white) !important;
+      padding: 10px 24px;
+      border-radius: 2px;
+      letter-spacing: 2px;
+    }
+
+    .nav-cta::after {
+      display: none !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--text-mid) !important;
+      color: var(--white) !important;
+      opacity: 1;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 1.5px;
+      background: var(--text-dark);
+      transition: all 0.3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 5% 32px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 20px;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      text-decoration: none;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--pista);
+    }
+
+    /* ─── PAGES ─── */
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ─── HOME PAGE ─── */
+    .hero {
+      min-height: calc(100vh - var(--nav-h));
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+
+    .hero-left {
+      padding: 80px 5% 80px 8%;
+      background: var(--off-white);
+    }
+
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 5vw, 72px);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--text-dark);
+      margin-bottom: 24px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--text-mid);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin-bottom: 44px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 15px 36px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--text-mid);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-dark);
+      padding: 15px 36px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-dark);
+      background: var(--pista-light);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 36px;
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hero-right {
+      position: relative;
+      overflow: hidden;
+      min-height: 600px;
+      background: var(--pista-light);
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .room-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ─── SECTION COMMONS ─── */
+    .section {
+      padding: 100px 8%;
+    }
+
+    .section-alt {
+      background: var(--off-white);
+    }
+
+    .section-pista {
+      background: var(--pista-light);
+    }
+
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    .section-head {
+      margin-bottom: 60px;
+    }
+
+    .section-head.center {
+      text-align: center;
+    }
+
+    .section-head.center .section-label {
+      justify-content: center;
+    }
+
+    .section-head.center .section-label::before {
+      display: none;
+    }
+
+    .section-head.center .section-sub {
+      margin: 0 auto;
+    }
+
+    /* ─── SERVICES ─── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 48px 40px;
+      border: 1px solid var(--pista);
+      transition: all 0.4s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--pista-deeper);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s;
+    }
+
+    .service-card:hover {
+      background: var(--pista-light);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.07);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 28px;
+      background: var(--pista);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-icon svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--text-mid);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    .service-num {
+      font-family: var(--serif);
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--pista-deeper);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .service-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ─── PORTFOLIO ─── */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--pista-light);
+    }
+
+    .portfolio-card:first-child {
+      grid-row: span 2;
+    }
+
+    .portfolio-visual {
+      width: 100%;
+      padding-top: 70%;
+      position: relative;
+      overflow: hidden;
+      background: var(--pista-light);
+    }
+
+    .portfolio-card:first-child .portfolio-visual {
+      padding-top: 140%;
+    }
+
+    .portfolio-visual svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .portfolio-info {
+      padding: 24px 28px;
+      background: var(--white);
+      border-top: 3px solid var(--pista);
+      transition: border-color 0.3s;
+    }
+
+    .portfolio-card:hover .portfolio-info {
+      border-color: var(--pista-deeper);
+    }
+
+    .portfolio-cat {
+      font-size: 20px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    .portfolio-name {
+      font-family: var(--serif);
+      font-size: 22px;
+      color:#8fbf8c;
+      font-weight: 400;
+    }
+
+    /* ─── PROCESS ─── */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 36px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: var(--border);
+      z-index: 0;
+    }
+
+    .process-step {
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .step-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--white);
+      border: 1.5px solid var(--pista-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s;
+    }
+
+    .process-step:hover .step-circle {
+      background: var(--pista);
+      border-color: var(--pista-deeper);
+    }
+
+    .step-num {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--text-mid);
+    }
+
+    .step-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      padding: 40px 36px;
+      border: 1px solid var(--pista);
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      font-family: var(--serif);
+      font-size: 80px;
+      font-weight: 300;
+      color: var(--pista-dark);
+      position: absolute;
+      top: 16px;
+      right: 28px;
+      line-height: 1;
+    }
+
+    .testimonial-text {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      line-height: 1.7;
+      color: var(--text-dark);
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pista);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--text-mid);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .author-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-dark);
+    }
+
+    .author-loc {
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 20px;
+      letter-spacing: 2px;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: var(--text-dark);
+      padding: 80px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .cta-title {
+      font-family: var(--serif);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .cta-title em {
+      color: var(--pista);
+      font-style: italic;
+    }
+
+    .btn-pista {
+      background: var(--pista);
+      color: var(--text-dark);
+      padding: 16px 40px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.3s;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-pista:hover {
+      background: var(--pista-dark);
+    }
+
+    /* ─── ABOUT PAGE ─── */
+    .about-hero {
+      background: var(--pista-light);
+      padding: 80px 8%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-img-frame {
+      aspect-ratio: 4/5;
+      background: var(--pista);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--pista-dark);
+    }
+
+    .about-img-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--white);
+      border: 1px solid var(--pista);
+      padding: 20px 24px;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .badge-num {
+      font-family: var(--serif);
+      font-size: 40px;
+      color: var(--text-dark);
+    }
+
+    .badge-txt {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .about-values {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 60px;
+    }
+
+    .value-item {}
+
+    .value-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .team-card {
+      text-align: center;
+    }
+
+
+    .team-photo svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .team-name {
+      font-family: var(--serif);
+      font-size: 20px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .team-role {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ─── SERVICES PAGE ─── */
+    .services-hero {
+      background: var(--pista-light);
+      padding: 80px 8%;
+      text-align: center;
+    }
+
+    .services-detail {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    .service-detail-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .service-detail-item.reverse {
+      direction: rtl;
+    }
+
+    .service-detail-item.reverse>* {
+      direction: ltr;
+    }
+
+    .service-detail-visual {
+      aspect-ratio: 4/3;
+      background: var(--pista-light);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-detail-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .service-detail-content {}
+
+    .service-features {
+      list-style: none;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-features li {
+      font-size: 14px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .service-features li::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--pista-deeper);
+      flex-shrink: 0;
+    }
+
+    /* ─── PORTFOLIO PAGE ─── */
+    .portfolio-hero {
+      background: var(--pista-light);
+      padding: 80px 8%;
+      text-align: center;
+    }
+
+    .portfolio-filter {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .filter-btn {
+      padding: 10px 24px;
+      background: none;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: all 0.3s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--text-dark);
+      color: var(--white);
+      border-color: var(--text-dark);
+    }
+
+    .portfolio-full-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .pf-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--pista-light);
+    }
+
+    .pf-visual {
+      width: 100%;
+      padding-top: 80%;
+      position: relative;
+    }
+
+    .pf-visual svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .pf-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(26, 46, 26, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+
+    .pf-card:hover .pf-overlay {
+      opacity: 1;
+    }
+
+    .pf-overlay-title {
+      font-family: var(--serif);
+      font-size: 22px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .pf-overlay-cat {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pista);
+    }
+
+    /* ─── CONTACT PAGE ─── */
+    .contact-hero {
+      background: var(--pista-light);
+      padding: 80px 8%;
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .contact-item {}
+
+    .contact-item-label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .contact-item-val {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+
+    .contact-map {
+      background: var(--pista-light);
+      height: 280px;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      font-size: 14px;
+      font-family: var(--sans);
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.3s;
+      width: 100%;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--pista-deeper);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text-dark);
+      color: var(--white);
+      padding: 60px 8% 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand {}
+
+    .footer-logo-name {
+      font-family: var(--serif);
+      font-size: 24px;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .footer-logo-tag {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pista-dark);
+      margin-bottom: 20px;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--pista);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration: none;
+      transition: color 0.3s;
+      font-weight: 300;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-newsletter {}
+
+    .newsletter-desc {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .newsletter-form {
+      display: flex;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-right: none;
+      padding: 12px 16px;
+      font-size: 13px;
+      font-family: var(--sans);
+      color: var(--white);
+      outline: none;
+    }
+
+    .newsletter-input::placeholder {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .newsletter-btn {
+      background: var(--pista);
+      color: var(--text-dark);
+      border: none;
+      padding: 12px 20px;
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: var(--sans);
+      transition: background 0.3s;
+    }
+
+    .newsletter-btn:hover {
+      background: var(--pista-dark);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 16px;
+    }
+
+    .social-link {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+      cursor: pointer;
+      background: none;
+    }
+
+    .social-link:hover {
+      border-color: var(--pista);
+      background: rgba(212, 234, 211, 0.1);
+    }
+
+    .social-link svg {
+      width: 16px;
+      height: 16px;
+      stroke: rgba(255, 255, 255, 0.6);
+      fill: none;
+      stroke-width: 1.5;
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonials-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .portfolio-full-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+      }
+
+      .process-steps::before {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        min-height: 300px;
+      }
+
+      .hero-left {
+        padding: 60px 5%;
+      }
+
+      .hero-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-card:first-child {
+        grid-row: auto;
+      }
+
+      .portfolio-card:first-child .portfolio-visual {
+        padding-top: 70%;
+      }
+
+      .about-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .service-detail-item {
+        grid-template-columns: 1fr;
+      }
+
+      .service-detail-item.reverse {
+        direction: ltr;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .section {
+        padding: 70px 5%;
+      }
+
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-full-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-badge {
+        bottom: -16px;
+        right: -8px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .about-values {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* FIX BLACK IMAGE ISSUE */
+
+    .portfolio-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+    }
+
+    .portfolio-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+    }
+
+    .portfolio-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portfolio-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+      color: #fff;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-delay {
+      transition-delay: 0.15s;
+    }
+
+    .fade-in-delay-2 {
+      transition-delay: 0.3s;
+    }
+
+    /* ─── WHATSAPP BUTTON ─── */
+    .wa-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+      cursor: pointer;
+      transition: transform 0.3s;
+      text-decoration: none;
+    }
+
+    .wa-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .wa-btn svg {
+      width: 28px;
+      height: 28px;
+      fill: white;
+    }
+
+    /* ─── PHOTO FIX ─── */
+    .hero-right {
+      position: relative;
+      min-height: 600px;
+      overflow: hidden;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .portfolio-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .pf-visual {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pf-visual img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .service-detail-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .team-photo {
+      overflow: hidden;
+    }
+    /* FLOATING BUTTONS */
+
+.floating-buttons{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  z-index:999;
+}
+
+/* COMMON BUTTON */
+
+.float-btn{
+  width:60px;
+  height:60px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  transition:0.4s ease;
+  text-decoration:none;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+  background:#25D366;
+}
+
+/* CALL */
+
+.call{
+  background:#111827;
+}
+
+/* ICON */
+
+.float-btn svg{
+  width:28px;
+  height:28px;
+  fill:#fff;
+}
+
+/* HOVER EFFECT */
+
+.float-btn:hover{
+  transform:translateY(-5px) scale(1.05);
+}
+
+/* CALL TEXT */
+
+.call-text{
+  position:absolute;
+  right:75px;
+  background:#111827;
+  color:#fff;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:14px;
+  white-space:nowrap;
+  opacity:0;
+  visibility:hidden;
+  transition:0.4s ease;
+}
+
+.call:hover .call-text{
+  opacity:1;
+  visibility:visible;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .float-btn{
+    width:55px;
+    height:55px;
+  }
+
+  .float-btn svg{
+    width:24px;
+    height:24px;
+  }
+
+}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-image">
+        <img src="./logo-01-01.png" alt="Ashwa Interio Logo">
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">Ashwa Interio</span>
+        <span class="logo-tag">Where Dimensions Take Shape</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+      <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a href="#" onclick="showPage('services')" id="nav-services">Services</a></li>
+      <li><a href="#" onclick="showPage('portfolio')" id="nav-portfolio">Portfolio</a></li>
+      <li><a href="#" onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');toggleMenu()">Home</a>
+    <a href="#" onclick="showPage('about');toggleMenu()">About</a>
+    <a href="#" onclick="showPage('services');toggleMenu()">Services</a>
+    <a href="#" onclick="showPage('portfolio');toggleMenu()">Portfolio</a>
+    <a href="#" onclick="showPage('contact');toggleMenu()">Contact Us</a>
+  </div>
+
+
+  <!-- ════════════════════════════════════════ HOME PAGE -->
+  <div id="page-home" class="page active">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <p class="hero-label">Welcome to Ashwa Interio</p>
+        <h1 class="hero-title">
+          Spaces that <em>tell your story</em> beautifully
+        </h1>
+        <p class="hero-sub">
+          We craft thoughtful, elegant interiors that reflect who you are — blending aesthetics with function to create
+          homes and spaces you'll love to live in.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-primary" onclick="showPage('portfolio')">View Our Work</a>
+          <a class="btn-outline" onclick="showPage('contact')">Get in Touch</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">12+</div>
+            <div class="stat-lbl">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">340+</div>
+            <div class="stat-lbl">Projects Done</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-lbl">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-visual">
+          <img src="https://media.designcafe.com/wp-content/uploads/2024/12/02004355/pista-green-colour-combination.jpg"
+            alt="Beautiful living room interior"
+            style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0;">
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES PREVIEW -->
+    <section class="section">
+      <div class="section-head">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Our Core Services</h2>
+        <p class="section-sub">From concept to completion, we handle every aspect of your interior transformation with
+          care and expertise.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">
+            <svg viewBox="0 0 28 28">
+              <rect x="4" y="8" width="20" height="14" rx="2" />
+              <path d="M9 8V6a5 5 0 0110 0v2" />
+              <circle cx="14" cy="15" r="2" />
+            </svg>
+          </div>
+          <p class="service-num">01</p>
+          <h3 class="service-title">Residential Design</h3>
+          <p class="service-desc">Transforming houses into homes with personalised design that reflects your lifestyle,
+            taste, and personality.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay">
+          <div class="service-icon">
+            <svg viewBox="0 0 28 28">
+              <rect x="3" y="6" width="22" height="16" rx="2" />
+              <path d="M10 6V4h8v2" />
+              <path d="M3 14h22" />
+              <circle cx="10" cy="17" r="1" />
+              <circle cx="18" cy="17" r="1" />
+            </svg>
+          </div>
+          <p class="service-num">02</p>
+          <h3 class="service-title">Commercial Spaces</h3>
+          <p class="service-desc">Creating inspiring work environments and retail spaces that enhance productivity and
+            brand identity.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 28 28">
+              <circle cx="14" cy="14" r="10" />
+              <path d="M14 4v20M4 14h20M7 7l14 14M21 7L7 21" />
+            </svg>
+          </div>
+          <p class="service-num">03</p>
+          <h3 class="service-title">Space Planning</h3>
+          <p class="service-desc">Optimising floor plans and spatial flow for maximum functionality and visual harmony
+            in every room.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">
+            <svg viewBox="0 0 28 28">
+              <path d="M4 24l6-6 4 4 10-14" />
+              <circle cx="7" cy="7" r="3" />
+            </svg>
+          </div>
+          <p class="service-num">04</p>
+          <h3 class="service-title">Furniture Curation</h3>
+          <p class="service-desc">Sourcing and selecting exquisite furniture pieces that balance beauty with comfort and
+            durability.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay">
+          <div class="service-icon">
+            <svg viewBox="0 0 28 28">
+              <circle cx="14" cy="10" r="5" />
+              <path d="M6 24c0-4.4 3.6-8 8-8s8 3.6 8 8" />
+            </svg>
+          </div>
+          <p class="service-num">05</p>
+          <h3 class="service-title">Consultation</h3>
+          <p class="service-desc">Expert one-on-one design consultations to guide your vision and provide actionable
+            style advice.</p>
+        </div>
+        <div class="service-card fade-in fade-in-delay-2">
+          <div class="service-icon">
+            <svg viewBox="0 0 28 28">
+              <rect x="4" y="4" width="8" height="8" rx="1" />
+              <rect x="16" y="4" width="8" height="8" rx="1" />
+              <rect x="4" y="16" width="8" height="8" rx="1" />
+              <rect x="16" y="16" width="8" height="8" rx="1" />
+            </svg>
+          </div>
+          <p class="service-num">06</p>
+          <h3 class="service-title">Turnkey Projects</h3>
+          <p class="service-desc">Complete end-to-end project management from initial concept through to final
+            installation and styling.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO PREVIEW -->
+    <section class="section section-alt">
+      <div class="section-head">
+        <p class="section-label">Our Work</p>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-sub">
+          A glimpse into the spaces we've designed with passion, precision, and purpose.
+        </p>
+      </div>
+
+      <div class="portfolio-grid">
+
+        <!-- Large card -->
+        <div class="portfolio-card fade-in">
+          <div class="portfolio-visual">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&auto=format&fit=crop"
+              alt="Living room design" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          </div>
+
+          <div class="portfolio-info">
+            <p class="portfolio-cat">Living Room — Residential</p>
+            <p class="portfolio-name">The Sharma Residence</p>
+          </div>
+        </div>
+
+        <!-- Right Side Cards -->
+        <div style="display:flex; flex-direction:column; gap:24px;">
+
+          <!-- Card 2 -->
+          <div class="portfolio-card fade-in fade-in-delay">
+            <div class="portfolio-visual">
+              <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1200&auto=format&fit=crop"
+                alt="Bedroom design" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            </div>
+
+            <div class="portfolio-info">
+              <p class="portfolio-cat">Bedroom — Residential</p>
+              <p class="portfolio-name">Mehta Luxury Suite</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="portfolio-card fade-in fade-in-delay-2">
+            <div class="portfolio-visual">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=1200&auto=format&fit=crop"
+                alt="Interior office" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+            </div>
+
+            <div class="portfolio-info">
+              <p class="portfolio-cat">Office — Commercial</p>
+              <p class="portfolio-name">Skyline Workspace</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:48px;">
+        <a class="btn-outline" onclick="showPage('portfolio')">View All Projects</a>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="section section-pista">
+      <div class="section-head center">
+        <p class="section-label">How We Work</p>
+        <h2 class="section-title">Our Design Process</h2>
+        <p class="section-sub">A structured yet flexible approach ensuring every project is delivered beautifully, on
+          time and within budget.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step fade-in">
+          <div class="step-circle"><span class="step-num">01</span></div>
+          <h3 class="step-title">Discovery</h3>
+          <p class="step-desc">We meet you, listen to your needs, study your space, and understand your lifestyle and
+            budget requirements.</p>
+        </div>
+        <div class="process-step fade-in fade-in-delay">
+          <div class="step-circle"><span class="step-num">02</span></div>
+          <h3 class="step-title">Concept Design</h3>
+          <p class="step-desc">Our team creates mood boards, space plans, and design concepts tailored specifically to
+            your vision.</p>
+        </div>
+        <div class="process-step fade-in fade-in-delay-2">
+          <div class="step-circle"><span class="step-num">03</span></div>
+          <h3 class="step-title">Development</h3>
+          <p class="step-desc">We finalise all details — materials, furniture, finishes, lighting — and coordinate with
+            trusted vendors.</p>
+        </div>
+        <div class="process-step fade-in">
+          <div class="step-circle"><span class="step-num">04</span></div>
+          <h3 class="step-title">Delivery</h3>
+          <p class="step-desc">We manage the complete installation and styling, handing over a perfectly finished space
+            to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section">
+      <div class="section-head center">
+        <p class="section-label">Client Love</p>
+        <h2 class="section-title">What Our Clients Say</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Ashwa Interio transformed our apartment into something truly extraordinary. Every
+            corner feels intentional and beautiful.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PR</div>
+            <div>
+              <p class="author-name">Priya Rajan</p>
+              <p class="author-loc">Mumbai</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in fade-in-delay">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">The team understood our vision from day one. The result exceeded every expectation
+            — professional, creative, and timely.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AK</div>
+            <div>
+              <p class="author-name">Amit Kulkarni</p>
+              <p class="author-loc">Pune</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in fade-in-delay-2">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">Our office redesign completely elevated team morale and client impressions. Asha
+            Interio is truly talented.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SV</div>
+            <div>
+              <p class="author-name">Sneha Verma</p>
+              <p class="author-loc">Navi Mumbai</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta-banner">
+      <div>
+        <h2 class="cta-title">Ready to transform your <em>space?</em></h2>
+        <p style="font-size:14px; color:rgba(255,255,255,0.5); margin-top:10px; font-weight:300;">Let's start your
+          design journey today.</p>
+      </div>
+      <a class="btn-pista" onclick="showPage('contact')">Book Free Consultation</a>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ ABOUT PAGE -->
+  <div id="page-about" class="page">
+    <section class="about-hero">
+      <div class="about-visual">
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format&fit=crop"
+            alt="Interior design studio" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="about-badge">
+          <div class="badge-num">12+</div>
+          <div class="badge-txt">Years of Craft</div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">Passion for beautiful, <em
+            style="font-family:var(--serif); font-style:italic;">livable spaces</em></h2>
+        <p style="font-size:15px; color:var(--text-muted); line-height:1.8; font-weight:300; margin-bottom:24px;">
+          Ashwa Interio was founded with a simple belief — that a well-designed space has the power to transform not just
+          how a home looks, but how it feels to live in it.
+        </p>
+        <p style="font-size:15px; color:var(--text-muted); line-height:1.8; font-weight:300; margin-bottom:40px;">
+          Over the past 12 years, we have worked with hundreds of families, entrepreneurs, and businesses across
+          Maharashtra — crafting spaces that are deeply personal, thoughtfully designed, and lasting in quality.
+        </p>
+        <div class="about-values">
+          <div class="value-item">
+            <h4 class="value-title">Integrity</h4>
+            <p class="value-desc">Honest pricing, transparent processes, and commitments we always keep.</p>
+          </div>
+          <div class="value-item">
+            <h4 class="value-title">Creativity</h4>
+            <p class="value-desc">Every project is approached fresh — no template thinking, just original ideas.</p>
+          </div>
+          <div class="value-item">
+            <h4 class="value-title">Quality</h4>
+            <p class="value-desc">We source only the finest materials and work with skilled craftspeople.</p>
+          </div>
+          <div class="value-item">
+            <h4 class="value-title">You First</h4>
+            <p class="value-desc">Your comfort, preferences, and budget are always at the centre of our process.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="section">
+      <div class="section-head center">
+        <p class="section-label">Our Team</p>
+        <h2 class="section-title">The People Behind the Design</h2>
+        <p class="section-sub">A passionate team of designers, architects, and project managers dedicated to making your
+          space extraordinary.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card fade-in">
+          <div class="">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&auto=format&fit=crop"
+              alt="Team member" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="team-name">Asha Mehta</h3>
+          <p class="team-role">Founder & Lead Designer</p>
+        </div>
+        <div class="team-card fade-in fade-in-delay">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop"
+              alt="Team member" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="team-name">Rajesh Patil</h3>
+          <p class="team-role">Interior Architect</p>
+        </div>
+        <div class="team-card fade-in fade-in-delay-2">
+          <div class="team-photo">
+            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&auto=format&fit=crop"
+              alt="Team member" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <h3 class="team-name">Prachi Desai</h3>
+          <p class="team-role">Project Manager</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h2 class="cta-title">Let us design your <em>dream space</em></h2>
+      </div>
+      <a class="btn-pista" onclick="showPage('contact')">Start a Project</a>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ SERVICES PAGE -->
+  <div id="page-services" class="page">
+    <section class="services-hero">
+      <p class="section-label" style="justify-content:center;">What We Offer</p>
+      <h1 class="section-title" style="text-align:center; max-width:600px; margin: 0 auto 16px;">Complete Interior
+        Design <em style="font-family:var(--serif); font-style:italic;">Services</em></h1>
+      <p class="section-sub" style="text-align:center; margin:0 auto;">From a single room refresh to a full home
+        transformation — we offer services to match every need and budget.</p>
+    </section>
+
+    <section class="section">
+      <div class="services-detail">
+        <div class="service-detail-item fade-in">
+          <div class="service-detail-visual">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=800&auto=format&fit=crop"
+              alt="Service visual" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+          </div>
+          <div class="service-detail-content">
+            <p class="service-num"
+              style="color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px;">
+              01 — Residential</p>
+            <h2 class="section-title" style="margin-bottom:16px;">Residential Interior Design</h2>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.8; font-weight:300; margin-bottom:20px;">
+              Your home should tell your story. We create bespoke interiors that capture your personality and lifestyle
+              while maximising the functionality of your space.</p>
+            <ul class="service-features">
+              <li>Living room & dining room design</li>
+              <li>Master & children's bedroom styling</li>
+              <li>Kitchen & bathroom renovation</li>
+              <li>Custom wardrobe & storage solutions</li>
+              <li>Lighting design & planning</li>
+              <li>Material & colour consultation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-detail-item reverse fade-in">
+          <div class="service-detail-visual">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop"
+              alt="Service visual" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+          </div>
+          <div class="service-detail-content">
+            <p class="service-num"
+              style="color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px;">
+              02 — Commercial</p>
+            <h2 class="section-title" style="margin-bottom:16px;">Commercial Space Design</h2>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.8; font-weight:300; margin-bottom:20px;">A
+              well-designed workplace or retail space drives productivity, impresses clients, and reinforces your brand.
+              We create commercial spaces that work hard and look beautiful.</p>
+            <ul class="service-features">
+              <li>Office & co-working space design</li>
+              <li>Retail & showroom interiors</li>
+              <li>Restaurant & hospitality design</li>
+              <li>Reception & lobby areas</li>
+              <li>Brand-aligned environments</li>
+              <li>Space optimisation for teams</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="service-detail-item fade-in">
+          <div class="service-detail-visual">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&auto=format&fit=crop"
+              alt="Service visual" style="width:100%;height:100%;object-fit:cover;border-radius:4px;">
+          </div>
+          <div class="service-detail-content">
+            <p class="service-num"
+              style="color:var(--gold); font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:12px;">
+              03 — Planning</p>
+            <h2 class="section-title" style="margin-bottom:16px;">Space Planning & Consultation</h2>
+            <p style="font-size:14px; color:var(--text-muted); line-height:1.8; font-weight:300; margin-bottom:20px;">
+              Great design starts with great planning. Our expert consultants analyse your space, traffic flow, and
+              usage patterns to create layouts that feel both intuitive and inspiring.</p>
+            <ul class="service-features">
+              <li>Floor plan analysis & optimisation</li>
+              <li>Traffic flow & functionality review</li>
+              <li>2D & 3D layout visualisation</li>
+              <li>Colour palette consultation</li>
+              <li>Furniture arrangement planning</li>
+              <li>One-time expert design sessions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h2 class="cta-title">Not sure which service you need?</h2>
+        <p style="font-size:14px; color:rgba(255,255,255,0.5); margin-top:10px; font-weight:300;">Talk to us — we'll
+          guide you to the right solution.</p>
+      </div>
+      <a class="btn-pista" onclick="showPage('contact')">Free Consultation</a>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ PORTFOLIO PAGE -->
+  <div id="page-portfolio" class="page">
+    <section class="portfolio-hero">
+      <p class="section-label" style="justify-content:center;">Our Work</p>
+      <h1 class="section-title" style="text-align:center; max-width:560px; margin:0 auto 16px;">Spaces We've <em
+          style="font-family:var(--serif); font-style:italic;">Transformed</em></h1>
+      <p class="section-sub" style="text-align:center; margin:0 auto 48px;">Each project is a unique story — crafted
+        with care, creativity, and a deep understanding of how people live.</p>
+      <div class="portfolio-filter">
+        <button class="filter-btn active" onclick="filterPortfolio('all', this)">All Projects</button>
+        <button class="filter-btn" onclick="filterPortfolio('residential', this)">Residential</button>
+        <button class="filter-btn" onclick="filterPortfolio('commercial', this)">Commercial</button>
+        <button class="filter-btn" onclick="filterPortfolio('kitchen', this)">Kitchen</button>
+        <button class="filter-btn" onclick="filterPortfolio('bedroom', this)">Bedroom</button>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:60px;">
+      <div class="portfolio-full-grid" id="portfolioGrid">
+
+        <div class="pf-card" data-cat="residential">
+          <div class="pf-visual">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&auto=format&fit=crop"
+              alt="Project photo" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="pf-overlay">
+            <p class="pf-overlay-title">Sharma Residence</p>
+            <p class="pf-overlay-cat">Residential · Living Room</p>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="bedroom">
+          <div class="pf-visual">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&auto=format&fit=crop"
+              alt="Project photo" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="pf-overlay">
+            <p class="pf-overlay-title">Mehta Suite</p>
+            <p class="pf-overlay-cat">Residential · Bedroom</p>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="kitchen">
+          <div class="pf-visual">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&auto=format&fit=crop"
+              alt="Project photo" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="pf-overlay">
+            <p class="pf-overlay-title">Gupta Kitchen</p>
+            <p class="pf-overlay-cat">Residential · Kitchen</p>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="commercial">
+          <div class="pf-visual">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=700&auto=format&fit=crop"
+              alt="Project photo" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="pf-overlay">
+            <p class="pf-overlay-title">TechStart Office</p>
+            <p class="pf-overlay-cat">Commercial · Workspace</p>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="residential">
+          <div class="pf-visual">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&auto=format&fit=crop"
+              alt="Project photo" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="pf-overlay">
+            <p class="pf-overlay-title">Joshi Living Space</p>
+            <p class="pf-overlay-cat">Residential · Living</p>
+          </div>
+        </div>
+
+        <div class="pf-card" data-cat="commercial">
+          <div class="pf-visual">
+            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&auto=format&fit=crop"
+              alt="Project photo" style="width:100%;height:100%;object-fit:cover;">
+          </div>
+          <div class="pf-overlay">
+            <p class="pf-overlay-title">Spice Garden Café</p>
+            <p class="pf-overlay-cat">Commercial · Restaurant</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-banner">
+      <div>
+        <h2 class="cta-title">Want a space like this <em>for yourself?</em></h2>
+      </div>
+      <a class="btn-pista" onclick="showPage('contact')">Let's Talk</a>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════ CONTACT PAGE -->
+  <div id="page-contact" class="page">
+    <section class="contact-hero">
+      <p class="section-label" style="justify-content:center;">Get In Touch</p>
+      <h1 class="section-title" style="text-align:center; max-width:560px; margin:0 auto 16px;">Let's Create Something
+        <em style="font-family:var(--serif); font-style:italic;">Beautiful Together</em>
+      </h1>
+      <p class="section-sub" style="text-align:center; margin:0 auto;">We'd love to hear about your project. Fill in the
+        form and we'll be in touch within 24 hours.</p>
+    </section>
+
+    <section class="section">
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info">
+            <div class="contact-item">
+              <p class="contact-item-label">Visit Us</p>
+              <p class="contact-item-val">Ashwa Interio Studio<br>Plot No. 12, Green Valley Complex<br>Khopoli,
+                Maharashtra – 410203</p>
+            </div>
+            <div class="contact-item">
+              <p class="contact-item-label">Call Us</p>
+              <p class="contact-item-val">+91 98765 43210<br>+91 94321 12345</p>
+            </div>
+            <div class="contact-item">
+              <p class="contact-item-label">Email Us</p>
+              <p class="contact-item-val">hello@ashainterio.in<br>projects@ashainterio.in</p>
+            </div>
+            <div class="contact-item">
+              <p class="contact-item-label">Studio Hours</p>
+              <p class="contact-item-val">Mon – Sat: 10:00 AM – 7:00 PM<br>Sunday: By Appointment</p>
+            </div>
+          </div>
+          <div class="contact-map">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15109.123!2d73.3!3d18.78!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7f4b6d3b80001%3A0x1234567890abcdef!2sKhopoli%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890"
+              width="100%" height="100%" style="border:0;min-height:280px;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="Aswha Interio Location"></iframe>
+          </div>
+        </div>
+
+        <div>
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">First Name</label>
+                <input class="form-input" type="text" placeholder="Priya" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Last Name</label>
+                <input class="form-input" type="text" placeholder="Sharma" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input class="form-input" type="email" placeholder="priya@email.com" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input class="form-input" type="tel" placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service Required</label>
+              <select class="form-select">
+                <option value="">Select a service...</option>
+                <option>Residential Interior Design</option>
+                <option>Commercial Space Design</option>
+                <option>Space Planning & Consultation</option>
+                <option>Furniture Curation</option>
+                <option>Turnkey Project</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Project Details</label>
+              <textarea class="form-textarea"
+                placeholder="Tell us about your space, your style preferences, timeline, and budget..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; text-align:center; padding:16px;">
+              Send Enquiry
+            </button>
+            <p style="font-size:12px; color:var(--text-muted); text-align:center; margin-top:8px; font-weight:300;">We
+              respond within 24 hours on business days.</p>
+          </form>
+          <div id="successMsg"
+            style="display:none; background:var(--pista-light); border:1px solid var(--pista-dark); padding:28px; text-align:center; margin-top:20px;">
+            <p style="font-family:var(--serif); font-size:22px; color:var(--text-dark); margin-bottom:10px;">Thank you!
+            </p>
+            <p style="font-size:14px; color:var(--text-muted); font-weight:300;">We've received your enquiry and will
+              get back to you within 24 hours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo-name">Ashwa Interio</p>
+        <p class="footer-logo-tag">Interior Design Studio</p>
+        <p class="footer-desc">Crafting beautiful, livable spaces across Maharashtra since 2012. Your vision, our
+          expertise.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigation</p>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('home')">Home</a></li>
+          <li><a href="#" onclick="showPage('about')">About Us</a></li>
+          <li><a href="#" onclick="showPage('services')">Services</a></li>
+          <li><a href="#" onclick="showPage('portfolio')">Portfolio</a></li>
+          <li><a href="#" onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Services</p>
+        <ul class="footer-links">
+          <li><a href="#">Residential Design</a></li>
+          <li><a href="#">Commercial Spaces</a></li>
+          <li><a href="#">Space Planning</a></li>
+          <li><a href="#">Furniture Curation</a></li>
+          <li><a href="#">Turnkey Projects</a></li>
+        </ul>
+      </div>
+      <div class="footer-newsletter">
+        <p class="footer-col-title">Stay Inspired</p>
+        <p class="newsletter-desc">Subscribe for design tips, project showcases, and exclusive style guides delivered to
+          your inbox.</p>
+        <div class="newsletter-form">
+          <input class="newsletter-input" type="email" placeholder="your@email.com">
+          <button class="newsletter-btn">Subscribe</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Ashwa Interio. All rights reserved. | Khopoli, Maharashtra</p>
+      <div class="footer-socials">
+        <div class="social-link" title="Instagram">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+          </svg>
+        </div>
+        <div class="social-link" title="Facebook">
+          <svg viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
+          </svg>
+        </div>
+        <div class="social-link" title="Pinterest">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83l1.24-5.26s-.32-.63-.32-1.56c0-1.46.85-2.55 1.9-2.55.9 0 1.33.67 1.33 1.48 0 .9-.57 2.25-.87 3.5-.25 1.05.52 1.9 1.54 1.9 1.84 0 3.08-2.37 3.08-5.17 0-2.14-1.44-3.64-3.5-3.64-2.38 0-3.78 1.79-3.78 3.63 0 .72.28 1.49.62 1.91.07.08.08.15.06.23l-.23.93c-.04.15-.13.18-.3.11-1.12-.52-1.82-2.17-1.82-3.48 0-2.83 2.06-5.43 5.94-5.43 3.12 0 5.55 2.22 5.55 5.19 0 3.1-1.95 5.59-4.66 5.59-.91 0-1.77-.47-2.06-1.03l-.56 2.1c-.2.78-.75 1.76-1.12 2.35.85.26 1.75.4 2.68.4 5.52 0 10-4.48 10-10S17.52 2 12 2z" />
+          </svg>
+        </div>
+        <div class="social-link" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="1.5">
+            <path
+              d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-buttons">
+
+  <!-- WhatsApp -->
+  <a class="float-btn whatsapp"
+     href="https://wa.me/919876543210"
+     target="_blank"
+     aria-label="Chat on WhatsApp">
+
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"> <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /> </svg>
+  </a>
+
+  <!-- Call Button -->
+  <a class="float-btn call"
+     href="tel:+919607589103"
+     aria-label="Call Now">
+
+    <svg viewBox="0 0 24 24">
+      <path d="M6.62 10.79a15.054 15.054 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.07 21 3 13.93 3 5c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.24.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+    </svg>
+
+    <!-- Call Text -->
+    <span class="call-text">Call Now</span>
+  </a>
+
+</div>
+
+  
+    
+
+  <script>
+    // Page navigation
+    function showPage(id) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-' + id).classList.add('active');
+
+      document.querySelectorAll('.nav-links a, .mobile-menu a').forEach(a => a.classList.remove('active'));
+      const navEl = document.getElementById('nav-' + id);
+      if (navEl) navEl.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observeFadeIns();
+    }
+
+    // Mobile menu
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    // Scroll effects
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Portfolio filter
+    function filterPortfolio(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.pf-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.style.display = '';
+          card.style.opacity = '0';
+          setTimeout(() => card.style.opacity = '1', 50);
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // Fade in on scroll
+    function observeFadeIns() {
+      const els = document.querySelectorAll('.fade-in:not(.visible)');
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(el => io.observe(el));
+    }
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+
+    // Init
+    observeFadeIns();
+
+    // pf-card transition
+    document.querySelectorAll('.pf-card').forEach(card => {
+      card.style.transition = 'opacity 0.4s';
+    });
+  </script>
+</body>
+
+</html>
